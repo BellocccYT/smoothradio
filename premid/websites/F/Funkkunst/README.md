@@ -35,7 +35,7 @@ inventing a song.
    git clone https://github.com/PreMiD/Activities.git
    cd Activities
    mkdir -p websites/F
-   cp -r /path/to/Funkkunst websites/F/Funkkunst
+   cp -r /path/to/Funkkunst/. websites/F/Funkkunst/
    npm install
    ```
 
@@ -82,7 +82,7 @@ fullscreen player, so the presence keeps working while the now-playing view is o
 
 - The desktop app and PreMiD can both set a Discord activity; Discord shows the most
   recent one. Use one at a time.
-- The logo and thumbnail in `metadata.json` point at `funkkunst.de/premid/logo.png` and
-  `funkkunst.de/premid/thumbnail.png` (both 512×512). If the reviewer wants repository-hosted assets, add
-  `assets/logo.png` + `assets/thumbnail.png` and update the URLs after the CDN build.
+- The logo and thumbnail in `metadata.json` are hosted on i.imgur.com (both 512x512);
+  the normal merge procedure transfers them to the PreMiD CDN. The same files are served
+  from `funkkunst.de/premid/` for local preview.
 - The Activity is non-commercial and has no tracking; it only reads the current DOM.
