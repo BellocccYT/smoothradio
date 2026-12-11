@@ -86,6 +86,8 @@ Für `funkkunst.de` liegt eine [PreMiD](https://premid.app/)-Activity in `premid
 
 > PreMiD sieht nur Browser-Tabs. Die Desktop-App nutzt weiterhin ihr eigenes Discord Rich Presence; nicht beide gleichzeitig laufen lassen.
 
+![Funkkunst in Discord via PreMiD](docs/premid-playing.png)
+
 ## Shortcuts
 
 | Taste | Aktion |
