@@ -82,7 +82,7 @@ fullscreen player, so the presence keeps working while the now-playing view is o
 
 - The desktop app and PreMiD can both set a Discord activity; Discord shows the most
   recent one. Use one at a time.
-- The logo and thumbnail in `metadata.json` point at `funkkunst.de/favicon.png` and
-  `funkkunst.de/og.png`. If the reviewer wants repository-hosted assets, add
+- The logo and thumbnail in `metadata.json` point at `funkkunst.de/premid/logo.png` and
+  `funkkunst.de/premid/thumbnail.png` (both 512×512). If the reviewer wants repository-hosted assets, add
   `assets/logo.png` + `assets/thumbnail.png` and update the URLs after the CDN build.
 - The Activity is non-commercial and has no tracking; it only reads the current DOM.

@@ -8,7 +8,7 @@ const presence = new Presence({
   clientId: '1573348585464926268',
 })
 
-const LOGO = 'https://funkkunst.de/favicon.png'
+const LOGO = 'https://funkkunst.de/premid/logo.png'
 
 function viewLabel(view: string | undefined): string {
   switch (view) {

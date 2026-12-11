@@ -13,8 +13,8 @@
   "url": "funkkunst.de",
   "regExp": "^https?[:][/][/](www[.])?funkkunst[.]de[/]",
   "version": "1.0.0",
-  "logo": "https://funkkunst.de/favicon.png",
-  "thumbnail": "https://funkkunst.de/og.png",
+  "logo": "https://funkkunst.de/premid/logo.png",
+  "thumbnail": "https://funkkunst.de/premid/thumbnail.png",
   "color": "#5EEAD4",
   "category": "music",
   "tags": [
