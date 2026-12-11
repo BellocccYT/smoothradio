@@ -8,13 +8,13 @@ station you are listening to on **funkkunst.de** in Discord.
 
 ## What it shows
 
-| Discord field | Source |
-| --- | --- |
-| Details | `Hört <Sender>` |
-| State | `Chill · Downtempo · Ambient`, `Live Radio`, or `Pausiert` |
-| Large image | station favicon (https only), otherwise the Funkkunst logo |
-| Small image | Play / Pause |
-| Elapsed time | `data-started-at` while playing |
+| Discord field  | Source                                                                                         |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| Details        | `Hört <Sender>`                                                                                |
+| State          | `Chill · Downtempo · Ambient`, `Live Radio`, or `Pausiert`                                     |
+| Large image    | station favicon (https only), otherwise the Funkkunst logo                                     |
+| Small image    | Play / Pause                                                                                   |
+| Elapsed time   | `data-started-at` while playing                                                                |
 | Browsing state | `Entdeckt Sender`, `Sucht nach Sendern`, `In den Favoriten`, `Im Verlauf`, `Stöbert in Genres` |
 
 Live song titles are **not** available: the browser build cannot read ICY headers and
@@ -65,7 +65,7 @@ The website exposes a stable node; the Activity must not scrape Tailwind classes
   data-favicon="https://…"
   data-started-at="1730000000000"
   data-view="home"
->
+></footer>
 ```
 
 - `data-station` — empty when nothing is selected

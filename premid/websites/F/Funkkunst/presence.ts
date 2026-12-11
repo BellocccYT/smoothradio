@@ -26,7 +26,9 @@ function viewLabel(view: string | undefined): string {
 }
 
 function trim(value: string, max = 100): string {
-  return value.length > max ? `${value.slice(0, max - 1)}…` : value
+  return value.length > max
+    ? `${value.slice(0, max - 1)}…`
+    : value
 }
 
 function imageUrl(favicon: string | undefined): string {
@@ -35,7 +37,9 @@ function imageUrl(favicon: string | undefined): string {
 
   try {
     const url = new URL(favicon, window.location.href)
-    return url.protocol === 'https:' ? url.href : LOGO
+    return url.protocol === 'https:'
+      ? url.href
+      : LOGO
   }
   catch {
     return LOGO
@@ -70,14 +74,17 @@ presence.on('UpdateData', async () => {
     presenceData.details = `Hört ${stationLabel}`
     presenceData.largeImageText = stationLabel
     presenceData.largeImageKey = imageUrl(favicon)
-    presenceData.state = playing ? trim(tags || 'Live Radio') : 'Pausiert'
+    presenceData.state = playing
+      ? trim(tags || 'Live Radio')
+      : 'Pausiert'
     presenceData.smallImageKey = playing ? Assets.Play : Assets.Pause
     presenceData.smallImageText = playing ? 'Live' : 'Pausiert'
 
     if (playing && Number.isFinite(startedAt) && startedAt > 0) {
       presenceData.startTimestamp = Math.floor(startedAt / 1000)
     }
-  } else {
+  }
+  else {
     presenceData.details = 'Funkkunst'
     presenceData.state = viewLabel(view)
   }
