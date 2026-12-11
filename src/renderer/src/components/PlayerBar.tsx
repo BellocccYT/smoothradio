@@ -38,6 +38,8 @@ export function PlayerBar({ onOpenSettings }: { onOpenSettings: () => void }): R
   const toggleMute = usePlayer((state) => state.toggleMute)
   const toggleFavorite = usePlayer((state) => state.toggleFavorite)
   const setFullscreen = usePlayer((state) => state.setFullscreen)
+  const view = usePlayer((state) => state.view)
+  const sessionStartedAt = usePlayer((state) => state.sessionStartedAt)
 
   const volumeRef = useRef<HTMLInputElement>(null)
 
@@ -57,7 +59,16 @@ export function PlayerBar({ onOpenSettings }: { onOpenSettings: () => void }): R
   const VolumeIcon = muted || volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2
 
   return (
-    <footer className="relative z-30 px-2 pb-2 sm:px-3 sm:pb-3">
+    <footer
+      className="relative z-30 px-2 pb-2 sm:px-3 sm:pb-3"
+      data-funkkunst-player
+      data-station={current?.name ?? ''}
+      data-playing={isPlaying ? 'true' : 'false'}
+      data-tags={current ? current.tags.slice(0, 3).join(' · ') : ''}
+      data-favicon={current?.favicon ?? ''}
+      data-started-at={sessionStartedAt ?? ''}
+      data-view={view}
+    >
       <div className="glass hairline relative flex h-[78px] items-center rounded-[26px] border border-white/[0.08] px-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.95)] sm:h-[84px] sm:px-3">
         <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
           {current ? (
