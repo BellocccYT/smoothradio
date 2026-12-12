@@ -59,6 +59,7 @@ presence.on('UpdateData', async () => {
   }
 
   const station = player.dataset.station?.trim()
+  const track = player.dataset.track?.trim()
   const tags = player.dataset.tags?.trim()
   const playing = player.dataset.playing === 'true'
   const favicon = player.dataset.favicon?.trim()
@@ -68,10 +69,12 @@ presence.on('UpdateData', async () => {
   if (station) {
     const stationLabel = trim(station)
     presenceData.details = `Hört ${stationLabel}`
-    presenceData.largeImageText = stationLabel
+    presenceData.largeImageText = track && tags
+      ? trim(tags)
+      : stationLabel
     presenceData.largeImageKey = imageUrl(favicon)
     presenceData.state = playing
-      ? trim(tags || 'Live Radio')
+      ? trim(track || tags || 'Live Radio')
       : 'Pausiert'
     presenceData.smallImageKey = playing ? Assets.Play : Assets.Pause
     presenceData.smallImageText = playing ? 'Live' : 'Pausiert'

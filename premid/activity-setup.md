@@ -11,15 +11,16 @@ station you are listening to on **funkkunst.de** in Discord.
 | Discord field  | Source                                                                                         |
 | -------------- | ---------------------------------------------------------------------------------------------- |
 | Details        | `Hört <Sender>`                                                                                |
-| State          | `Chill · Downtempo · Ambient`, `Live Radio`, or `Pausiert`                                     |
+| State          | current song (`Artist - Title`) when available, otherwise tags / `Live Radio` / `Pausiert`      |
 | Large image    | station favicon (https only), otherwise the Funkkunst logo                                     |
+| Large image text | station tags while a song is shown, otherwise the station name                               |
 | Small image    | Play / Pause                                                                                   |
 | Elapsed time   | `data-started-at` while playing                                                                |
 | Browsing state | `Entdeckt Sender`, `Sucht nach Sendern`, `In den Favoriten`, `Im Verlauf`, `Stöbert in Genres` |
 
-Live song titles are **not** available: the browser build cannot read ICY headers and
-has no metadata backend. The Activity deliberately shows station + tags instead of
-inventing a song.
+Song titles come from the station's public web API when one exists (e.g. DASDING,
+SomaFM, WDR, JAM FM); stations without one still show station + tags. The browser
+build cannot read ICY headers, so the activity never invents a title.
 
 ## Setup
 
@@ -60,6 +61,7 @@ The website exposes a stable node; the Activity must not scrape Tailwind classes
   data-funkkunst-player
   data-station="SomaFM Groove Salad"
   data-playing="true"
+  data-track="Bonobo - Kerala"
   data-tags="Chill · Downtempo · Ambient"
   data-favicon="https://…"
   data-started-at="1730000000000"
@@ -69,6 +71,7 @@ The website exposes a stable node; the Activity must not scrape Tailwind classes
 
 - `data-station` — empty when nothing is selected
 - `data-playing` — `"true"` / `"false"`
+- `data-track` — current song from the station's public API, empty when unknown
 - `data-tags` — up to three station tags, already joined with `·`
 - `data-favicon` — station favicon, may be empty or `http://` (ignored)
 - `data-started-at` — epoch ms of the current listening session

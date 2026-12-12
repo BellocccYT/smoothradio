@@ -64,6 +64,7 @@ export function PlayerBar({ onOpenSettings }: { onOpenSettings: () => void }): R
       data-funkkunst-player
       data-station={current?.name ?? ''}
       data-playing={isPlaying ? 'true' : 'false'}
+      data-track={nowPlaying?.raw ?? ''}
       data-tags={current ? current.tags.slice(0, 3).join(' · ') : ''}
       data-favicon={current?.favicon ?? ''}
       data-started-at={sessionStartedAt ?? ''}
