@@ -1,9 +1,5 @@
 import { ActivityType, Assets } from 'premid'
 
-// Replace with the Discord Application ID from
-// https://discord.com/developers/applications → New Application → Application ID.
-// The desktop Funkkunst app already uses a user-supplied application ID; you can
-// reuse the same app for this activity if you want one Funkkunst identity.
 const presence = new Presence({
   clientId: '1573348585464926268',
 })
@@ -36,7 +32,7 @@ function imageUrl(favicon: string | undefined): string {
     return LOGO
 
   try {
-    const url = new URL(favicon, window.location.href)
+    const url = new URL(favicon, document.location.href)
     return url.protocol === 'https:'
       ? url.href
       : LOGO

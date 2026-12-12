@@ -1,6 +1,6 @@
 # Funkkunst — PreMiD Activity
 
-This folder is a drop-in Activity for [PreMiD](https://premid.app/). It shows the
+`premid/websites/F/Funkkunst/` is a drop-in activity for [PreMiD](https://premid.app/). It shows the
 station you are listening to on **funkkunst.de** in Discord.
 
 > PreMiD only sees browser tabs. It does **not** work with the Electron desktop app —
@@ -29,13 +29,12 @@ inventing a song.
 2. Replace both placeholders:
    - `presence.ts` → `clientId: '…'` with the **Application ID**
    - `metadata.json` → `author.id` with your **Discord user ID** (not the app ID)
-3. Clone the Activity repository and copy this folder into it:
+3. Clone the Activity repository and copy the staging files into it:
 
    ```bash
    git clone https://github.com/PreMiD/Activities.git
    cd Activities
-   mkdir -p websites/F
-   cp -r /path/to/Funkkunst/. websites/F/Funkkunst/
+   cp -r /path/to/smoothradio/premid/websites/F/Funkkunst/. websites/F/Funkkunst/
    npm install
    ```
 
