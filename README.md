@@ -1,6 +1,6 @@
 # Funkkunst
 
-Ein Webradio für Desktop und Browser — handverlesene Sender, Live-Metadaten, animiertes Spektrum und **Discord Rich Presence** in der Desktop-App. Gebaut mit Electron, React, TypeScript und Tailwind.
+Ein Webradio für Desktop und Browser — handverlesene Sender, Live-Metadaten, echtes Audio-Spektrum und **Discord Rich Presence** in der Desktop-App. Gebaut mit Electron, React, TypeScript und Tailwind.
 
 ![Funkkunst](docs/screenshot.png)
 
@@ -17,9 +17,9 @@ Ein Webradio für Desktop und Browser — handverlesene Sender, Live-Metadaten, 
 - **Live-Metadaten** — aktuelle Songs via ICY-StreamTitle; im Browser über öffentliche Sender-APIs (u. a. JAM FM, SomaFM, KEXP, WDR); HLS-Sender wie WDR 2 nutzen automatisch einen MP3-Spiegel *(Desktop)*
 - **Discord Rich Presence** — Sender, Song und Live-Status im Discord-Profil, inkl. Sender-Button (Desktop-App; für die Website gibt es eine PreMiD-Activity in `premid/`)
 - **Favoriten, Verlauf, eigene Streams** — lokal gespeichert, kein Konto nötig
-- **Fullscreen-Player** — ein immersiver Now-Playing-Modus mit riesigem Vinyl-Artwork, Live-Spektrum, Queue und Discord-Status (`F`)
+- **Fullscreen-Player** — ein immersiver Now-Playing-Modus mit riesigem Vinyl-Artwork, echtem Live-Spektrum, Queue und Discord-Status (`F`)
 - **Sleep-Timer, Media-Tasten, Tray** — Radio läuft weiter, wenn das Fenster zu ist *(Tray nur Desktop)*
-- **Eigenes Design** — Vektor-Logo, Glass-UI, Aurora-Hintergrund, sechs Akzentfarben, animiertes Canvas-Spektrum
+- **Eigenes Design** — Vektor-Logo, Glass-UI, Aurora-Hintergrund, sechs Akzentfarben, echtes Audio-Spektrum auf Canvas
 
 ![Fullscreen Player](docs/fullscreen.png)
 
@@ -64,8 +64,8 @@ npm run dist
 
 Ergebnis in `dist/`:
 
-- `Funkkunst-1.0.1-x64.exe` — One-Click-Installer, per Benutzer (keine Adminrechte, Desktop-Shortcut)
-- `Funkkunst-1.0.1-Portable.exe` — portable Version ohne Installation
+- `Funkkunst-1.0.2-x64.exe` — One-Click-Installer, per Benutzer (keine Adminrechte, Desktop-Shortcut)
+- `Funkkunst-1.0.2-Portable.exe` — portable Version ohne Installation
 
 Die EXE ist **nicht code-signiert**. Windows SmartScreen zeigt beim ersten Start ggf. „Unbekannter Herausgeber" → *Weitere Informationen* → *Trotzdem ausführen*.
 

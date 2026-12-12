@@ -1,7 +1,7 @@
 {
   "name": "funkkunst",
   "productName": "Funkkunst",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Funkkunst — Webradio mit handverlesenen Sendern, Live-Metadaten und Discord Rich Presence.",
   "main": "./out/main/index.js",
   "author": "Funkkunst",

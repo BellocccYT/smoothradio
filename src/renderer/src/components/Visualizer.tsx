@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { audioEngine } from '../lib/audio'
 import { cn } from '../lib/utils'
 
 interface VisualizerProps {
@@ -67,15 +68,36 @@ export function Visualizer({ playing, bars = 28, className, height = 34 }: Visua
       context.shadowColor = accent
       context.shadowBlur = 10
 
+      // Echte Frequenzdaten, sobald der laufende Stream analysierbar ist.
+      const spectrum = playingRef.current ? audioEngine.readSpectrum() : null
+      let live = false
+      if (spectrum) {
+        let energy = 0
+        for (let index = 2; index < spectrum.length; index += 16) energy += spectrum[index]
+        live = energy > 0
+      }
+      const maxBin = spectrum ? Math.min(spectrum.length - 1, 420) : 0
+
       for (let index = 0; index < bars; index++) {
         const phase = phases[index] ?? index
         const wobble = Math.sin(time * 0.0018 + phase) * 0.5 + 0.5
         const sparkle = Math.sin(time * 0.0052 + index * 0.63) * 0.5 + 0.5
         const centerBias = 1 - Math.abs(index - (bars - 1) / 2) / ((bars - 1) / 2)
-        const target = playingRef.current
-          ? Math.min(1, 0.12 + wobble * 0.5 * (0.45 + centerBias * 0.55) + sparkle * 0.4)
-          : 0.045 + 0.035 * (Math.sin(time * 0.0011 + index) * 0.5 + 0.5)
-        levels[index] += (target - levels[index]) * (playingRef.current ? 0.16 : 0.06)
+
+        let target: number
+        if (playingRef.current && live && spectrum) {
+          const ratio = bars > 1 ? index / (bars - 1) : 0
+          const bin = Math.min(maxBin, Math.max(1, Math.round(1.5 * Math.pow(maxBin / 1.5, ratio))))
+          const value = (spectrum[bin] ?? 0) / 255
+          target = 0.06 + Math.pow(value, 1.15) * 0.86
+        } else if (playingRef.current) {
+          target = Math.min(1, 0.12 + wobble * 0.5 * (0.45 + centerBias * 0.55) + sparkle * 0.4)
+        } else {
+          target = 0.045 + 0.035 * (Math.sin(time * 0.0011 + index) * 0.5 + 0.5)
+        }
+
+        const smoothing = !playingRef.current ? 0.06 : live ? (target > levels[index] ? 0.5 : 0.16) : 0.16
+        levels[index] += (target - levels[index]) * smoothing
         const barHeight = Math.max(2, levels[index] * rectHeight)
         rounded(index * (barWidth + gap), rectHeight - barHeight, barWidth, barHeight, barWidth / 2)
       }
