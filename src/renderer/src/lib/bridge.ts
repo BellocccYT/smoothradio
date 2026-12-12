@@ -54,7 +54,7 @@ function createMockApi(): SmoothApi {
       update: async () => {}
     },
     app: {
-      version: async () => '1.0.1 Web',
+      version: async () => `${typeof __APP_VERSION__ === 'undefined' ? 'dev' : __APP_VERSION__} Web`,
       openExternal: async (url) => {
         window.open(url, '_blank', 'noopener,noreferrer')
       },

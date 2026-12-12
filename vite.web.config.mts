@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -9,6 +10,7 @@ const NAME = 'Funkkunst'
 const URL = 'https://funkkunst.de'
 const DESCRIPTION =
   'Funkkunst ist ein kostenloses Webradio: handverlesene Sender und über 50.000 Livestreams. Ohne Werbung, ohne Konto, ohne Tracking.'
+const VERSION = (JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf8')) as { version: string }).version
 
 /**
  * Der Web-Build nutzt denselben Renderer wie die Electron-App, ersetzt aber
@@ -57,6 +59,9 @@ function webHead(): Plugin {
 export default defineConfig({
   root: resolve(import.meta.dirname, 'src/renderer'),
   base: './',
+  define: {
+    __APP_VERSION__: JSON.stringify(VERSION)
+  },
   resolve: {
     alias: {
       '@renderer': resolve(import.meta.dirname, 'src/renderer/src'),
